@@ -1,8 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+} from "typeorm";
 
 @Entity()
 export class Enrollment {
-
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -12,7 +16,6 @@ export class Enrollment {
   @Column({ type: "int" })
   courseId!: number;
 
-  @Column({ type: "datetime" })
+  @CreateDateColumn()
   enrolledAt!: Date;
-
 }
